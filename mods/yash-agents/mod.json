@@ -1,0 +1,16 @@
+{
+  "place": "none",
+  "title": "Agents",
+  "cloned_from": {
+    "name": "mark-agents-unread",
+    "version": "0.1.18"
+  },
+  "palette": [
+    {
+      "title": "Mark Agent Unread / Read",
+      "command": "mark-agents-unread.toggle",
+      "group": "Agents",
+      "words": "unread read mark"
+    }
+  ]
+}
