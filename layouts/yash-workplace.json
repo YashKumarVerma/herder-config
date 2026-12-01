@@ -19,7 +19,8 @@
           "size": {
             "px": 46
           },
-          "window_drag": true
+          "window_drag": true,
+          "children": []
         },
         {
           "id": "usage-side",
@@ -32,7 +33,8 @@
           },
           "size": {
             "px": 62
-          }
+          },
+          "children": []
         },
         {
           "id": "sidebar-lists",
@@ -47,7 +49,8 @@
               "size": {
                 "weight": 1
               },
-              "min": 90
+              "min": 90,
+              "children": []
             },
             {
               "id": "agents",
@@ -58,7 +61,8 @@
               "size": {
                 "weight": 1
               },
-              "min": 90
+              "min": 90,
+              "children": []
             }
           ]
         },
@@ -71,7 +75,8 @@
           "size": {
             "px": 0
           },
-          "min": 0
+          "min": 0,
+          "children": []
         },
         {
           "id": "sidebar-footer",
@@ -84,7 +89,8 @@
           },
           "size": {
             "px": 69
-          }
+          },
+          "children": []
         }
       ],
       "size": {
@@ -108,7 +114,8 @@
           "size": {
             "px": 42
           },
-          "window_drag": true
+          "window_drag": true,
+          "children": []
         },
         {
           "id": "work-body",
@@ -145,7 +152,8 @@
                   "gap": 8,
                   "lone": true
                 }
-              }
+              },
+              "children": []
             },
             {
               "id": "panel",
@@ -160,14 +168,16 @@
                       "type": "block",
                       "content": {
                         "mod": "file-explorer"
-                      }
+                      },
+                      "children": []
                     },
                     {
                       "id": "changes",
                       "type": "block",
                       "content": {
                         "mod": "git-panel"
-                      }
+                      },
+                      "children": []
                     },
                     {
                       "id": "search",
@@ -180,14 +190,16 @@
                             "child": "files"
                           }
                         }
-                      }
+                      },
+                      "children": []
                     },
                     {
                       "id": "todo",
                       "type": "block",
                       "content": {
                         "mod": "todo"
-                      }
+                      },
+                      "children": []
                     }
                   ],
                   "active": "files"
@@ -216,7 +228,8 @@
               },
               "size": {
                 "weight": 1
-              }
+              },
+              "children": []
             },
             {
               "id": "next-meeting",
@@ -226,7 +239,8 @@
               },
               "content": {
                 "mod": "next-meeting"
-              }
+              },
+              "children": []
             },
             {
               "id": "back-forward",
@@ -236,7 +250,8 @@
               },
               "size": {
                 "px": 76
-              }
+              },
+              "children": []
             },
             {
               "id": "quick-actions-status",
@@ -249,7 +264,8 @@
               },
               "size": {
                 "px": 34
-              }
+              },
+              "children": []
             }
           ],
           "size": {
@@ -273,7 +289,8 @@
           },
           "size": {
             "px": 0
-          }
+          },
+          "children": []
         },
         {
           "id": "space-jump",
@@ -283,7 +300,8 @@
           },
           "size": {
             "px": 0
-          }
+          },
+          "children": []
         },
         {
           "id": "approve-mr",
@@ -293,6 +311,17 @@
           },
           "content": {
             "mod": "approve-mr"
+          },
+          "children": []
+        },
+        {
+          "id": "pr-links",
+          "type": "block",
+          "size": {
+            "px": 0
+          },
+          "content": {
+            "mod": "pr-links"
           }
         }
       ],

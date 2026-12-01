@@ -12,7 +12,7 @@
 
 import { View, div, svg, image } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { panes, props, run, theme, home, layout, shared, spaces } from "herdr";
+import { panes, props, run, theme, home, layout, shared, spaces, exec, openOverlay } from "herdr";
 // names: a made-up folder and name while shared `names.hidden` is on.
 import * as alias from "./alias.js";
 
@@ -60,6 +60,14 @@ function terminalHistoryTarget(bottom) {
     .on_mouse_down("forward", press);
 }
 
+// yash: PRs that agents printed, from the pr-links scanner (shared "prs").
+const PR_ROW = 28;
+const prColor = (t, s) => s === "merged" ? t.done : s === "closed" ? t.dim : s === "draft" ? t.muted : t.working;
+function openPrs(prs, e) {
+  if (prs.length === 1) return exec("open", [prs[0].url]);
+  openOverlay({ mod: "pr-links", kind: "popup", at: e.position, width: 520, height: 12 + prs.length * PR_ROW, props: { prs } });
+}
+
 export default class Pane extends View {
   init() { this.hovered = false; }
 
@@ -93,6 +101,7 @@ export default class Pane extends View {
     const pic = icon(p.program, 14, t.dim);
     const st = p.status;
     const pane = p.pane;
+    const prs = (p.terminal && shared("prs")?.terminals?.[p.terminal]) || [];
     const bottom = paneFrame(layout())?.header?.position === "bottom";
     return h_flex()
       .id(`pane-head-${pane}`)
@@ -112,6 +121,14 @@ export default class Pane extends View {
       .when(Boolean(pic), (el) => el.child(pic))
       .child(div().flex_none().truncate().max_w(260).font_medium().text_color(t.foreground).child(name))
       .child(div().flex_1().truncate().text_color(t.dim).child(where))
+      .when(prs.length > 0, el => el.child(h_flex().id(`ph-pr-${pane}`).flex_shrink().min_w(0).max_w(360).h(20).px(7).gap(6).items_center().rounded(5)
+        .border_1().border_color(t.border).text_size(11.5).text_color(t.muted).cursor_pointer()
+        .hover((s) => s.bg(t.hover).text_color(t.foreground))
+        .tooltip(prs.length === 1 ? `${prs[0].state ?? "PR"} · ${prs[0].url}` : prs.map((x) => x.ref).join(", "))
+        .on_click((e, cx) => { cx.stop_propagation(); openPrs(prs, e); })
+        .child(svg("mods/pr-links/pr.svg").size(12).flex_none().text_color(prColor(t, prs.at(-1).state)))
+        .child(div().flex_none().text_color(t.foreground).child(prs.length === 1 ? prs[0].ref : `${prs.length} PRs`))
+        .when(prs.length === 1 && Boolean(prs[0].title), el => el.child(div().min_w(0).truncate().child(prs[0].title)))))
       .when(st === "working", el => el.child(svg("mods/workspace-chrome/spinner.svg").size(12).flex_none().text_color(t.working).spin(900)))
       .when(st === "blocked", el => el.child(div().flex_none().px(6).h(18).flex().items_center().rounded(5).bg(t.blocked + "26").text_size(10.5).font_semibold().text_color(t.blocked).child("Needs you")))
       .when(st === "done", el => el.child(div().size(7).flex_none().rounded(4).bg(t.done)))

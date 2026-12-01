@@ -11,6 +11,7 @@ Built on [Herdr Power Tools](https://github.com/stefanoginella/herdr-powertools)
 - **YT Music** player in the sidebar, working with Chrome or Brave.
 - **Next meeting** in the bottom bar (`next-meeting`), click for today's schedule; read from a local `gcal` CLI every minute. Set the `GCAL` path in its `main.js`.
 - **Approve MR** entries in the command palette (`approve-mr`): copy an MR URL, run "Approve MR as …". Wraps local `approve-as-<name>.sh` scripts; set `DIR` in its `main.js`.
+- **PRs from agents** (`pr-links`): PR/MR links printed in agent terminals show on the pane header (ref + title), the tab rows and the space rows. Titles and state come from `glab` / `gh`.
 
 ## Install
 

@@ -132,6 +132,14 @@ export function tone(t, status) {
   return t[status] ?? t.unknown;
 }
 
+// yash: PRs that agents printed, from the pr-links scanner (shared "prs").
+const PR_ROW = 28;
+const prColor = (t, s) => s === "merged" ? t.done : s === "closed" ? t.dim : s === "draft" ? t.muted : t.working;
+function openPrs(prs, e) {
+  if (prs.length === 1) return exec("open", [prs[0].url]);
+  openOverlay({ mod: "pr-links", kind: "popup", at: e.position, width: 520, height: 12 + prs.length * PR_ROW, props: { prs } });
+}
+
 export default class Spaces extends View {
   init(_props, cx) {
     // Opened by itself as a popup or a dialog: the menu, the naming prompt.
@@ -958,6 +966,7 @@ export default class Spaces extends View {
     const on = w.active && tab.active;
     const lead = panes().find((p) => p.tab === tab.id && p.program?.agent) ?? panes().find((p) => p.tab === tab.id);
     const text = tabLabel(tab, lead);
+    const prs = shared("prs")?.tabs?.[tab.id] ?? [];
     const label = names.hidden() ? alias.label(text, lead?.program?.name) : text;
     const status = tab.status === "blocked" || tab.status === "done" || tab.status === "working" ? tab.status : null;
     return h_flex().id(`tab-${tab.id}`).h(24).flex_none().pl(8 + inset + (tree ? 49 : 27)).pr(8).gap(7).items_center().rounded(6)
@@ -965,7 +974,21 @@ export default class Spaces extends View {
       .when(on, (el) => el.bg(t.hover)).when(!on, (el) => el.hover((s) => s.bg(t.hover).text_color(t.foreground)))
       .on_click(() => { if (!w.active) run("space.select", { id: w.id }); run("tab.select", { id: tab.id }); })
       .child(div().size(5).flex_none().rounded(3).bg(status ? t[status] : on ? t.foreground : t.dim).opacity(status || on ? 1 : 0.5))
-      .child(div().flex_1().min_w(0).truncate().child(label));
+      .child(div().flex_1().min_w(0).truncate().child(label))
+      .when(prs.length > 0, (el) => el.child(this.prBadge(`tab-pr-${tab.id}`, prs, t)));
+  }
+
+  // yash: one PR shows its ref (title on hover), several their count; click opens.
+  prBadge(id, prs, t) {
+    const one = prs.length === 1;
+    return h_flex().id(id).flex_none().h(18).px(5).gap(4).items_center().rounded(4).text_size(11).text_color(t.dim)
+      .hover((s) => s.bg(t.hover).text_color(t.foreground))
+      .tooltip(one ? (prs[0].title ? `${prs[0].ref} · ${prs[0].title}` : prs[0].ref) : prs.map((x) => x.ref).join(", "))
+      .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
+      .on_mouse_up("left", (_e, cx) => cx.stop_propagation())
+      .on_click((e, cx) => { cx.stop_propagation(); openPrs(prs, e); })
+      .child(svg("mods/pr-links/pr.svg").size(11).flex_none().text_color(prColor(t, prs.at(-1).state)))
+      .child(one ? prs[0].ref.split(" ").pop() : `${prs.length}`);
   }
 
   // `at`: the row's place. { node: the space it's drawn under (itself, or its repo's for a worktree
@@ -1037,6 +1060,7 @@ export default class Spaces extends View {
           // A dev container's stacks have a button of their own, after the project's.
           .when(own.some((s) => !s.dev), el => el.child(this.stackButton(w, own.filter((s) => !s.dev), t, "stack")))
           .when(own.some((s) => s.dev), el => el.child(this.stackButton(w, own.filter((s) => s.dev), t, "dev")))
+          .when((shared("prs")?.spaces?.[w.id] ?? []).length > 0, el => el.child(this.prBadge(`space-pr-${w.id}`, shared("prs").spaces[w.id], t)))
           // yash: fold this space's tabs, drawn like a folder's chevron.
           .when((w.tabs ?? []).length > 0, el => el.child(h_flex().id(`tabs-fold-${w.id}`).size(18).mx(-3).flex_none().rounded(4).items_center().justify_center()
             .text_color(t.dim).hover((s) => s.bg(t.hover).text_color(t.foreground))
