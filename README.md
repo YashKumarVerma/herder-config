@@ -9,6 +9,7 @@ Built on [Herdr Power Tools](https://github.com/stefanoginella/herdr-powertools)
 - **Agents list** (`yash-agents`) with foldable Working / Idle / Done groups that stay folded.
 - **Go to space** entries in the command palette (`space-jump`).
 - **YT Music** player in the sidebar, working with Chrome or Brave.
+- **Next meeting** in the bottom bar (`next-meeting`), read from a local `gcal` CLI every minute. Set the `GCAL` path in its `main.js`.
 
 ## Install
 

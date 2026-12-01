@@ -219,6 +219,16 @@
               }
             },
             {
+              "id": "next-meeting",
+              "type": "block",
+              "size": {
+                "px": 320
+              },
+              "content": {
+                "mod": "next-meeting"
+              }
+            },
+            {
               "id": "back-forward",
               "type": "block",
               "content": {
