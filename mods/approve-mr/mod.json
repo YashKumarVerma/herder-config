@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Approve MR",
+  "palette": [
+    { "title": "Approve MR as Yash (URL from clipboard)", "command": "approve-mr.yash", "group": "GitLab", "words": "approve merge request gitlab" },
+    { "title": "Approve MR as Raghav (URL from clipboard)", "command": "approve-mr.raghav", "group": "GitLab", "words": "approve merge request gitlab" },
+    { "title": "Approve MR as Srinivas (URL from clipboard)", "command": "approve-mr.srinivas", "group": "GitLab", "words": "approve merge request gitlab" }
+  ]
+}

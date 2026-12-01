@@ -284,6 +284,16 @@
           "size": {
             "px": 0
           }
+        },
+        {
+          "id": "approve-mr",
+          "type": "block",
+          "size": {
+            "px": 0
+          },
+          "content": {
+            "mod": "approve-mr"
+          }
         }
       ],
       "resizable": false
